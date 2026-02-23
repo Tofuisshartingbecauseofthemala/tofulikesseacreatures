@@ -1,0 +1,292 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Tofu Likes Sea Creatures — Community</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Archivo:wght@300;400;600;700&family=Fraunces:opsz,wght@9..144,600;9..144,700&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="/styles.css" />
+  </head>
+  <body>
+    <div id="app">
+      <section class="auth" id="authView">
+        <div class="auth-card">
+          <div class="brand">
+            <span class="brand-mark">TL</span>
+            <div>
+              <h1>Tofu Likes Sea Creatures</h1>
+              <p>A social home for sea‑slug fans and shark lovers.</p>
+            </div>
+          </div>
+          <div class="auth-grid">
+            <form id="signupForm" class="card">
+              <h2>Create account</h2>
+              <label>
+                Username
+                <input type="text" name="username" required />
+              </label>
+              <label>
+                Password
+                <input type="password" name="password" required />
+              </label>
+              <button type="submit">Sign up</button>
+              <div class="form-msg" id="signupMsg"></div>
+            </form>
+
+            <form id="loginForm" class="card">
+              <h2>Welcome back</h2>
+              <label>
+                Username
+                <input type="text" name="username" required />
+              </label>
+              <label>
+                Password
+                <input type="password" name="password" required />
+              </label>
+              <button type="submit">Log in</button>
+              <div class="form-msg" id="loginMsg"></div>
+            </form>
+          </div>
+        </div>
+      </section>
+
+      <section class="shell hidden" id="appView">
+        <aside class="sidebar">
+          <div class="brand mini">
+            <span class="brand-mark">TL</span>
+            <div>
+              <div class="brand-title">Sea Lovers</div>
+              <div class="brand-sub">Social & explorer</div>
+            </div>
+          </div>
+
+          <nav class="nav">
+            <button class="nav-btn active" data-view="feed">Feed</button>
+            <button class="nav-btn" data-view="explore">Explore</button>
+            <button class="nav-btn" data-view="encyclopedia">Encyclopedia</button>
+            <button class="nav-btn" data-view="dms">DMs</button>
+            <button class="nav-btn" data-view="notifications">Notifications</button>
+            <button class="nav-btn" data-view="profile">Profile</button>
+          </nav>
+
+          <div class="sidebar-footer">
+            <div id="profileMini" class="profile-mini"></div>
+            <button id="logoutBtn" class="ghost">Log out</button>
+          </div>
+        </aside>
+
+        <main class="main">
+          <header class="main-header">
+            <div>
+              <h2 id="viewTitle">Feed</h2>
+              <p id="viewSubtitle">Share what you love about the ocean.</p>
+            </div>
+            <div class="header-actions">
+              <button id="inviteBtn" class="ghost">Invite</button>
+              <select id="feedScope">
+                <option value="all">All posts</option>
+                <option value="following">Following</option>
+              </select>
+            </div>
+          </header>
+
+          <section class="view" id="feedView">
+            <div class="featured-card" id="featuredCreatureCard">
+              <div class="featured-copy">
+                <p class="eyebrow">Creature of the day</p>
+                <h3 id="featuredCreatureName">Loading...</h3>
+                <p id="featuredCreatureSummary" class="muted"></p>
+                <div class="featured-tags" id="featuredCreatureTags"></div>
+                <p id="featuredCreatureCredit" class="featured-credit muted"></p>
+                <button id="featuredCreatureBtn" class="ghost">Open in encyclopedia</button>
+              </div>
+              <div class="featured-media">
+                <img id="featuredCreatureImage" alt="" />
+              </div>
+            </div>
+            <div class="composer">
+              <textarea id="postContent" placeholder="Share a sea‑creature moment..."></textarea>
+              <div class="composer-row">
+                <input id="postImage" type="url" placeholder="Optional image URL" />
+                <label class="file-pill">
+                  <input id="postFile" type="file" accept="image/*" />
+                  Upload image
+                </label>
+                <button id="postBtn">Post</button>
+              </div>
+            </div>
+            <div id="feedList" class="post-list"></div>
+          </section>
+
+          <section class="view hidden" id="exploreView">
+            <div class="section-grid">
+              <div>
+                <h3>People to follow</h3>
+                <div id="peopleList" class="people-list"></div>
+              </div>
+              <div>
+                <h3>Community posts</h3>
+                <div id="exploreList" class="post-list"></div>
+              </div>
+            </div>
+          </section>
+
+          <section class="view hidden" id="dmsView">
+            <div class="dm-panel">
+              <div class="dm-sidebar">
+                <h3>Direct messages</h3>
+                <select id="dmSelect"></select>
+                <div id="dmHint" class="muted"></div>
+              </div>
+              <div class="dm-thread">
+                <div id="dmMessages" class="dm-messages"></div>
+                <div class="dm-compose">
+                  <input id="dmInput" type="text" placeholder="Write a message" />
+                  <button id="dmSend">Send</button>
+                </div>
+              </div>
+            </div>
+          </section>
+
+          <section class="view hidden" id="notificationsView">
+            <div id="notificationsList" class="notification-list"></div>
+          </section>
+
+          <section class="view hidden" id="profileView">
+            <div class="profile-hero" id="profileHero">
+              <div class="profile-cover" id="profileCover"></div>
+              <div class="profile-hero-body">
+                <div class="profile-avatar" id="profileAvatar"></div>
+                <div>
+                  <h3 id="profileName"></h3>
+                  <p class="muted" id="profileMeta"></p>
+                  <div class="profile-badges" id="profileBadges"></div>
+                </div>
+              </div>
+            </div>
+            <div class="profile-grid">
+              <div class="profile-card">
+                <h4>About</h4>
+                <p class="muted" id="profileAboutText"></p>
+              </div>
+              <div class="profile-card">
+                <h4>Favorites</h4>
+                <div class="profile-info" id="profileFavorites"></div>
+              </div>
+              <div class="profile-card">
+                <h4>Gear & Dive Log</h4>
+                <div class="profile-info" id="profileGear"></div>
+              </div>
+              <div class="profile-card">
+                <h4>Bucket List</h4>
+                <p class="muted" id="profileBucket"></p>
+              </div>
+            </div>
+
+            <div class="profile-gallery">
+              <h4>Photo Gallery</h4>
+              <div id="profileGallery" class="gallery-grid"></div>
+            </div>
+
+            <div class="profile-edit">
+              <h4>Edit Profile</h4>
+              <div class="form-grid">
+                <label>
+                  Bio (short)
+                  <textarea id="profileBio"></textarea>
+                </label>
+                <label>
+                  About
+                  <textarea id="profileAbout"></textarea>
+                </label>
+                <label>
+                  Avatar URL
+                  <input id="profileAvatarUrl" type="url" />
+                </label>
+                <label>
+                  Cover Image URL
+                  <input id="profileCoverUrl" type="url" />
+                </label>
+                <label>
+                  Theme Color
+                  <input id="profileThemeColor" type="color" />
+                </label>
+                <label>
+                  Favorite Sea Slug
+                  <input id="profileFavoriteSlug" type="text" />
+                </label>
+                <label>
+                  Favorite Shark
+                  <input id="profileFavoriteShark" type="text" />
+                </label>
+                <label>
+                  Ocean Role
+                  <input id="profileOceanRole" type="text" />
+                </label>
+                <label>
+                  Favorite Dive Spot
+                  <input id="profileDiveSpot" type="text" />
+                </label>
+                <label>
+                  Gear Notes
+                  <textarea id="profileGearText"></textarea>
+                </label>
+                <label>
+                  Bucket List
+                  <textarea id="profileBucketList"></textarea>
+                </label>
+              </div>
+              <button id="profileSave">Save profile</button>
+            </div>
+          </section>
+
+          <section class="view hidden" id="encyclopediaView">
+            <div class="encyclopedia-shell">
+              <div class="encyclopedia-head">
+                <div>
+                  <h3>Sea Creature Encyclopedia</h3>
+                  <p class="muted">Search the field guide and tap a card for details.</p>
+                </div>
+                <div class="encyclopedia-controls">
+                  <input id="encyclopediaSearch" type="search" placeholder="Search by name, region, or fact" />
+                  <select id="encyclopediaFilter">
+                    <option value="all">All</option>
+                    <option value="slug">Sea slugs</option>
+                    <option value="shark">Sharks</option>
+                  </select>
+                </div>
+              </div>
+              <div id="encyclopediaGrid" class="encyclopedia-grid"></div>
+            </div>
+          </section>
+        </main>
+      </section>
+
+      <div id="toast" class="toast hidden"></div>
+
+      <div id="creatureModal" class="modal hidden" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+        <div class="modal-card">
+          <button id="modalClose" class="modal-close" aria-label="Close">×</button>
+          <div class="modal-media">
+            <img id="modalImage" alt="" />
+          </div>
+            <div class="modal-body">
+              <h3 id="modalTitle">Creature</h3>
+              <p id="modalSummary" class="muted"></p>
+              <div class="modal-tags" id="modalTags"></div>
+              <div class="modal-details" id="modalDetails"></div>
+              <p id="modalFact" class="modal-fact"></p>
+              <p id="modalCredit" class="modal-credit"></p>
+            </div>
+          </div>
+        </div>
+    </div>
+
+    <script src="/app.js"></script>
+  </body>
+</html>
